@@ -12,17 +12,18 @@ avant qu'elle puisse s'en servir.*
 skills/                     the skills of Alva
     get_weather/            a skill (its name is a Python identifier)
         SKILL.md            its manifest (YAML front matter) and its documentation
-        skill.py            its function
+        skill.py            its function, and its view (optional)
         tests/              its tests (pytest)
 beta/                       the workshops in progress (never committed)
 ```
 
 A skill is a plain function : it receives the arguments of the call and returns a JSON value. It never sees Alva's
-memory nor her conversations : what it needs is given as arguments. It runs in a separate process, with only the
+memory nor her conversations : what it needs is given as arguments. A second function may give the view of its result,
+shown beside the conversation (e.g. a tile per day of a forecast). It runs in a separate process, with only the
 secrets its manifest declares. The network domains it reaches are declared too, and shown to the person who validates
 it.
 
-The contract of a skill (the manifest, the function, the tests, the dependencies) is in [CLAUDE.md](CLAUDE.md).
+The contract of a skill (the manifest, the function, its view, the tests, the dependencies) is in [CLAUDE.md](CLAUDE.md).
 
 ## Contributing
 
