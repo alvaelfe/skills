@@ -143,3 +143,103 @@ def get_weather(place: Annotated[str, "the city, e.g. 'Lyon'"],
             'wind_label': _wind_label(current.get('wind_speed_10m'), units),
         }
     return result
+
+
+# ---- the view -------------------------------------------------------------------------------
+
+# sky label -> (icon, name in French)
+SKY = {
+    'clear sky': ('sun', 'ciel dégagé'), 'mostly clear': ('sun', 'plutôt dégagé'),
+    'partly cloudy': ('partly', 'partiellement nuageux'), 'overcast': ('cloud', 'couvert'),
+    'fog': ('fog', 'brouillard'), 'freezing fog': ('fog', 'brouillard givrant'),
+    'light drizzle': ('drizzle', 'bruine légère'), 'drizzle': ('drizzle', 'bruine'),
+    'heavy drizzle': ('drizzle', 'forte bruine'),
+    'light freezing drizzle': ('drizzle', 'bruine verglaçante légère'),
+    'freezing drizzle': ('drizzle', 'bruine verglaçante'),
+    'light rain': ('rain', 'pluie légère'), 'rain': ('rain', 'pluie'), 'heavy rain': ('rain', 'forte pluie'),
+    'light freezing rain': ('rain', 'pluie verglaçante légère'), 'freezing rain': ('rain', 'pluie verglaçante'),
+    'light snow': ('snow', 'neige légère'), 'snow': ('snow', 'neige'), 'heavy snow': ('snow', 'forte neige'),
+    'snow grains': ('snow', 'grains de neige'),
+    'light showers': ('rain', 'averses légères'), 'showers': ('rain', 'averses'),
+    'violent showers': ('rain', 'averses violentes'),
+    'light snow showers': ('snow', 'averses de neige légères'),
+    'heavy snow showers': ('snow', 'fortes averses de neige'),
+    'thunderstorm': ('storm', 'orage'), 'thunderstorm with hail': ('storm', 'orage avec grêle'),
+    'violent thunderstorm with hail': ('storm', 'violent orage avec grêle'),
+}
+WEEKDAYS_FR = {'monday': 'lundi', 'tuesday': 'mardi', 'wednesday': 'mercredi', 'thursday': 'jeudi',
+               'friday': 'vendredi', 'saturday': 'samedi', 'sunday': 'dimanche'}
+WIND_FR = {'calm wind': 'vent calme', 'light breeze': 'petite brise', 'windy': 'venteux',
+           'strong wind': 'vent fort', 'storm-force wind': 'vent de tempête'}
+
+
+def _num(value) -> str:
+    if value is None:
+        return ''
+    return f'{value:g}' if isinstance(value, (int, float)) else str(value)
+
+
+def _deg(value) -> str:
+    return '' if value is None else f'{_num(value)}°'
+
+
+def _sky(label, fr: bool):
+    icon, name = SKY.get(label, (None, label))
+    return icon, (name if fr else label) or ''
+
+
+def _date_fr(iso: str, fr: bool) -> str:
+    try:
+        d = datetime.date.fromisoformat(iso)
+    except (TypeError, ValueError):
+        return iso or ''
+    return d.strftime('%d/%m') if fr else d.strftime('%m/%d')
+
+
+def display(result, lang='en'):
+    """ The view of a result of `get_weather` : a tile per day, and the current conditions """
+    fr = lang == 'fr'
+    days = result.get('days') or []
+    units = result.get('units') or {}
+    tiles = []
+    for day in days:
+        icon, name = _sky(day.get('summary'), fr)
+        weekday = day.get('weekday') or ''
+        detail = [_deg(day.get('temp_min'))]
+        if day.get('precipitation_probability_percent') is not None:
+            detail.append(f"{_num(day['precipitation_probability_percent'])} %")
+        tile = {'title': WEEKDAYS_FR.get(weekday, weekday) if fr else weekday,
+                'value': _deg(day.get('temp_max')),
+                'detail': ' · '.join(d for d in detail if d)}
+        if icon:
+            tile['icon'] = icon
+            tile['alt'] = name
+        tiles.append(tile)
+    blocks = []
+    current = result.get('current')
+    if current:
+        icon, name = _sky(current.get('summary'), fr)
+        wind_label = current.get('wind_label')
+        wind = ' · '.join(x for x in (
+            (WIND_FR.get(wind_label, wind_label) if fr else wind_label),
+            f"{_num(current.get('wind'))} {units.get('wind', '')}".strip() if current.get('wind') is not None else '',
+        ) if x)
+        facts = [
+            {'label': 'Maintenant' if fr else 'Now',
+             'values': [x for x in (name, _deg(current.get('temperature'))) if x]},
+            {'label': 'Vent' if fr else 'Wind', 'values': [wind]} if wind else None,
+            {'label': 'Pluie' if fr else 'Rain',
+             'values': [f"{_num(current['precipitation'])} {units.get('precipitation', '')}".strip()]}
+            if current.get('precipitation') is not None else None,
+        ]
+        blocks.append({'type': 'facts', 'facts': [f for f in facts if f and f['values']]})
+    if tiles:
+        blocks.append({'type': 'tiles', 'tiles': tiles})
+    if not blocks:
+        return None
+    place = result.get('place') or ('Météo' if fr else 'Weather')
+    view = {'title': place, 'blocks': blocks}
+    if days:
+        first, last = _date_fr(days[0].get('date'), fr), _date_fr(days[-1].get('date'), fr)
+        view['summary'] = f"{place} · {first}" + (f" → {last}" if last != first else '')
+    return view
