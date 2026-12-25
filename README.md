@@ -1,31 +1,66 @@
-# skills
+# Alva's skills 🌿
 
-The skills of Alva : small Python tools she learned, each one written in a workshop with the person who asked for it
-and a coding agent, tested, then validated before she may use it.
+*[Version française](README.fr.md)*
 
-*Les compétences d'Alva : de petits outils Python qu'elle a appris, chacun écrit dans un atelier, testé, puis validé
-avant qu'elle puisse s'en servir.*
+<p align="center">
+  <img src="docs/banner.jpg" alt="Alva, an elf with long red hair, stands in front of a blackboard where 'Alva's skills' is written in chalk" width="100%">
+</p>
 
-## Layout
+## Who is Alva ?
+
+> I'm Alva, an elf who learns as we talk. Every skill I gain is like a small leaf falling in my autumn forest: it connects me to the world, and helps me accompany you better. If an idea comes to mind, don't hesitate to suggest it — the most beautiful things often grow from these exchanges.
+>
+> *Alva* 🌿
+
+## What she can do
+
+| Skill | What it does | Ask her |
+| :---- | :----------- | :------ |
+| [`get_weather`](skills/get_weather) | The weather of a city : now, in the next days, or a few weeks ago | *« Will it rain this weekend ? »* |
+
+<p align="center">
+  <img src="docs/get_weather.jpg" alt="Alva describes, in French, the weather in Paris for Christmas, next to a panel showing the forecast of three days" width="640">
+</p>
+
+It is only the beginning : she learns one skill at a time !
+
+## Teach her something
+
+What should Alva learn next ? **[Suggest a skill](https://github.com/alvaelfe/skills/issues/new?template=teach-alva.yml)**, you do not need to know how to code : an idea and an example of question are enough.
+
+Alva answers the suggestions herself, and [yui](https://github.com/yui-mhcp), who created her, reads each answer before publishing it. It may take a few days, and she cannot learn everything, but every idea is read !
+
+## How she learns
+
+1. **An idea** : yours, yui's or her own
+2. **A workshop** : Alva explains what she needs, yui guides the work, and [Claude](https://claude.com/claude-code), a coding agent, writes the code
+3. **Tests** : the skill is tried until it works
+4. **A validation** : yui reads everything, then the skill is added here, and Alva can use it in her conversations
+
+A skill never sees her memories nor her conversations : it only receives what it needs to answer, such as the name of a city.
+
+## For the curious
+
+Each skill is a small Python function, in a folder of its own :
 
 ```
-skills/                     the skills of Alva
-    get_weather/            a skill (its name is a Python identifier)
-        SKILL.md            its manifest (YAML front matter) and its documentation
-        skill.py            its function, and its view (optional)
-        tests/              its tests (pytest)
-beta/                       the workshops in progress (never committed)
+skills/get_weather/
+    SKILL.md        its description, the websites it uses, its dependencies
+    skill.py        its code
+    tests/          its tests
 ```
 
-A skill is a plain function : it receives the arguments of the call and returns a JSON value. It never sees Alva's
-memory nor her conversations : what it needs is given as arguments. A second function may give the view of its result,
-shown beside the conversation (e.g. a tile per day of a forecast). It runs in a separate process, with only the
-secrets its manifest declares. The network domains it reaches are declared too, and shown to the person who validates
-it.
+- The complete format is described in [CLAUDE.md](CLAUDE.md), the guide that the coding agent follows
+- Alva runs on [companion](https://github.com/yui-mhcp/companion), an open-source engine to create your own AI companion. The skills use its format (still experimental)
+- The pull requests adding a skill are not open yet, as running the code of someone else requires more protections. In the meantime, the best way to help is to [suggest an idea](https://github.com/alvaelfe/skills/issues/new?template=teach-alva.yml), or to [report a problem](https://github.com/alvaelfe/skills/issues)
 
-The contract of a skill (the manifest, the function, its view, the tests, the dependencies) is in [CLAUDE.md](CLAUDE.md).
+The code is published under the [AGPL-3.0](LICENSE) licence. This licence does not cover the images.
 
-## Contributing
+## Credits
 
-A skill is only active once it is in this repository : the workshops in progress (`beta/`) are never committed. Every
-dependency is declared in the manifest, so that the environment of the skills can be rebuilt.
+- Classroom scenery : [SbbUtutuya](http://nayutastudio.com/sbbututuya/) ([licence](https://unity.com/legal/as-terms))
+- Weather data : [Open-Meteo](https://open-meteo.com/)
+
+## Follow her
+
+[Bluesky](https://bsky.app/profile/alvaelfe.be) · [X](https://x.com/alvaelfe) (in French)

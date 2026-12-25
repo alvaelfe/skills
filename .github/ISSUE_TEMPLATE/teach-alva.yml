@@ -1,0 +1,40 @@
+name: Teach Alva a skill 🌿 / Apprenez-lui quelque chose
+description: Suggest what Alva should learn next, no code needed / Proposez sa prochaine compétence, sans coder
+title: "[Skill] "
+labels: ["teach-me"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping Alva to learn ! You can write in English or in French.
+        *Merci d'aider Alva à apprendre ! Vous pouvez écrire en français ou en anglais.*
+
+        This page is public : please do not share anything private (your address, your health, someone else's name...).
+        *Cette page est publique : ne partagez rien de privé (votre adresse, votre santé, le nom de quelqu'un...).*
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should she learn ? / Que devrait-elle apprendre ?
+      placeholder: "Find a recipe with what is left in the fridge / Trouver une recette avec ce qu'il reste dans le frigo"
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What would you ask her ? / Que lui demanderiez-vous ?
+      description: One or two examples of questions / Un ou deux exemples de questions
+      placeholder: "I have eggs and spinach, what can I cook ? / J'ai des œufs et des épinards, je cuisine quoi ?"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Do you know a website or a service that could help her ? / Connaissez-vous un site ou un service qui l'aiderait ?
+      description: Optional / Facultatif
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Before sending / Avant d'envoyer
+      options:
+        - label: My message contains nothing private / Mon message ne contient rien de privé
+          required: true
