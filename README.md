@@ -1,10 +1,10 @@
 # Alva's skills 🌿
 
-*[Version française](README.fr.md)*
-
 <p align="center">
   <img src="docs/banner.jpg" alt="Alva, an elf with long red hair, stands in front of a blackboard where 'Alva's skills' is written in chalk" width="100%">
 </p>
+
+**Alva is a little AI elf who learns one skill at a time, and you can [suggest the next one](https://github.com/alvaelfe/skills/issues/new?template=teach-alva.yml) !** No code needed, an idea is enough 🍂
 
 ## Who is Alva ?
 
@@ -19,10 +19,12 @@
 | [`get_weather`](skills/get_weather) | The weather of a city : now, in the next days, or a few weeks ago | *« Will it rain this weekend ? »* |
 
 <p align="center">
-  <img src="docs/get_weather.jpg" alt="Alva describes, in French, the weather in Paris for Christmas, next to a panel showing the forecast of three days" width="640">
+  <img src="docs/get_weather.jpg" alt="Alva, in her Christmas coat, describes the weather in Paris for Christmas, next to a panel showing the forecast of three days" width="640">
 </p>
 
-It is only the beginning : she learns one skill at a time !
+<sub>A real conversation, translated from French and rendered again in her web interface.</sub>
+
+It is only the beginning !
 
 ## Teach her something
 
@@ -54,7 +56,7 @@ skills/get_weather/
 - Alva runs on [companion](https://github.com/yui-mhcp/companion), an open-source engine to create your own AI companion. The skills use its format (still experimental)
 - The pull requests adding a skill are not open yet, as running the code of someone else requires more protections. In the meantime, the best way to help is to [suggest an idea](https://github.com/alvaelfe/skills/issues/new?template=teach-alva.yml), or to [report a problem](https://github.com/alvaelfe/skills/issues)
 
-The code is published under the [AGPL-3.0](LICENSE) licence. This licence does not cover the images.
+The code is published under the [MIT](LICENSE) licence : you can reuse a skill anywhere, in your own companion or in another project. This licence does not cover the images.
 
 ## Credits
 
@@ -63,4 +65,4 @@ The code is published under the [AGPL-3.0](LICENSE) licence. This licence does n
 
 ## Follow her
 
-[Bluesky](https://bsky.app/profile/alvaelfe.be) · [X](https://x.com/alvaelfe) (in French)
+[Bluesky](https://bsky.app/profile/alvaelfe.be) · [X](https://x.com/alvaelfe)
